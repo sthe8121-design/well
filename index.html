@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Petualangan Kebaikan: Memahami Norma & Taat Aturan di Masyarakat</title>
+    <link rel="icon" type="image/png" href="assets/wellio-icon.png">
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,7 +17,7 @@
                 Direktorat Sekolah Menengah Pertama, Direktorat Jenderal Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Menengah, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi
             </div>
             <div class="brand-logos">
-                <span class="logo-wellio">🧠 wellio</span>
+                <img class="logo-wellio" src="assets/wellio-logo.svg" alt="Wellio">
                 <span class="logo-sobat">SOBAT SMP</span>
                 <span class="logo-ramah">SEKOLAH RAMAH</span>
             </div>
@@ -218,20 +221,15 @@
                 </div>
             </section>
 
-            <!-- Mascot Mio (Global Overlay Positioned Bottom Right) -->
-            <div class="mascot-mio">
-                <div class="mio-robot">
-                    <div class="mio-visor">🤖</div>
-                    <div class="mio-body"> Wellio </div>
-                </div>
-            </div>
+            <!-- Wellio icon (bottom right, wide screens only) -->
+            <img class="wellio-mark" src="assets/wellio-icon.png" alt="">
         </main>
 
         <!-- Presentation Footer Navigation Controls -->
         <footer class="bottom-footer">
-            <button class="nav-btn" onclick="prevSlide()">◀</button>
+            <button class="nav-btn" aria-label="Slide sebelumnya" onclick="prevSlide()">◀</button>
             <span class="slide-indicator" id="slide-num">1 / 10</span>
-            <button class="nav-btn" onclick="nextSlide()">▶</button>
+            <button class="nav-btn" aria-label="Slide berikutnya" onclick="nextSlide()">▶</button>
         </footer>
     </div>
 

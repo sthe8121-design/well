@@ -11,6 +11,7 @@ function showSlide(index) {
     });
 
     document.getElementById('slide-num').innerText = `${currentSlide} / ${totalSlides}`;
+    window.scrollTo(0, 0);
 }
 
 function nextSlide() {
@@ -28,7 +29,7 @@ function selectOption(btn, slideNum) {
     
     const feedback = document.getElementById(`feedback-${slideNum}`);
     if (feedback) {
-        feedback.innerHTML = "<p style='color: #00B894; margin-top: 10px; font-weight: bold;'>✅ Jawaban berhasil tersimpan!</p>";
+        feedback.innerHTML = "<p class='feedback-good'>✅ Jawaban berhasil tersimpan!</p>";
     }
 }
 
@@ -36,9 +37,9 @@ function checkAnswer(btn, isCorrect, slideNum) {
     selectOption(btn, slideNum);
     const feedback = document.getElementById(`feedback-${slideNum}`);
     if (isCorrect) {
-        feedback.innerHTML = "<p style='color: #00B894; margin-top: 10px; font-weight: bold;'>🎉 Tepat sekali! Menyapa guru adalah contoh Norma Kesopanan.</p>";
+        feedback.innerHTML = "<p class='feedback-good'>🎉 Tepat sekali! Menyapa guru adalah contoh Norma Kesopanan.</p>";
     } else {
-        feedback.innerHTML = "<p style='color: #FF7675; margin-top: 10px; font-weight: bold;'>❌ Kurang tepat, coba lagi ya!</p>";
+        feedback.innerHTML = "<p class='feedback-retry'>❌ Kurang tepat, coba lagi ya!</p>";
     }
 }
 
