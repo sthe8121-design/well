@@ -4,25 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Petualangan Kebaikan: Memahami Norma & Taat Aturan di Masyarakat</title>
-    <link rel="icon" type="image/png" href="assets/wellio-icon.png">
     <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="presentation-container">
-        <!-- Top Logos Bar -->
-        <header class="top-header">
-            <div class="kemdikbud-text">
-                Direktorat Sekolah Menengah Pertama, Direktorat Jenderal Pendidikan Anak Usia Dini, Pendidikan Dasar, dan Pendidikan Menengah, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi
-            </div>
-            <div class="brand-logos">
-                <img class="logo-wellio" src="assets/wellio-logo.svg" alt="Wellio">
-                <span class="logo-sobat">SOBAT SMP</span>
-                <span class="logo-ramah">SEKOLAH RAMAH</span>
-            </div>
-        </header>
-
         <!-- Slide Content Area -->
         <main class="slide-viewport">
             <!-- Slide 1 -->
@@ -157,20 +144,22 @@
             <section class="slide" id="slide-7">
                 <div class="card-container interactive-dropzone">
                     <h2>SLIDE 7: KUIS INTERAKTIF PART 2 – PILIH PERILAKU TAAT</h2>
-                    <div class="matching-grid">
+                    <div class="instruction-badge">Pilih satu perilaku, lalu pilih dampaknya.</div>
+                    <div class="matching-grid" id="match-game">
                         <div class="group-col">
                             <div class="group-header">Grup Perilaku</div>
-                            <div class="match-item">Memakai Helm saat Berkendara</div>
-                            <div class="match-item">Mengembalikan Barang Temuan</div>
-                            <div class="match-item">Antre dengan Tertib</div>
+                            <button type="button" class="match-item" data-side="perilaku" data-pair="selamat" aria-pressed="false" onclick="pickMatch(this)">Memakai Helm saat Berkendara</button>
+                            <button type="button" class="match-item" data-side="perilaku" data-pair="jujur" aria-pressed="false" onclick="pickMatch(this)">Mengembalikan Barang Temuan</button>
+                            <button type="button" class="match-item" data-side="perilaku" data-pair="tertib" aria-pressed="false" onclick="pickMatch(this)">Antre dengan Tertib</button>
                         </div>
                         <div class="group-col">
                             <div class="group-header">Grup Dampak</div>
-                            <div class="match-item">Menciptakan Keadilan & Ketertiban</div>
-                            <div class="match-item">Menjaga Keselamatan Diri</div>
-                            <div class="match-item">Menjaga Kejujuran & Hati Nurani</div>
+                            <button type="button" class="match-item" data-side="dampak" data-pair="tertib" aria-pressed="false" onclick="pickMatch(this)">Menciptakan Keadilan & Ketertiban</button>
+                            <button type="button" class="match-item" data-side="dampak" data-pair="selamat" aria-pressed="false" onclick="pickMatch(this)">Menjaga Keselamatan Diri</button>
+                            <button type="button" class="match-item" data-side="dampak" data-pair="jujur" aria-pressed="false" onclick="pickMatch(this)">Menjaga Kejujuran & Hati Nurani</button>
                         </div>
                     </div>
+                    <div class="feedback" id="feedback-7" aria-live="polite"></div>
                 </div>
             </section>
 
@@ -217,12 +206,11 @@
                     <div class="trophy-header">🏆 LUAR BIASA! KAMU HEBAT!</div>
                     <h1>Terima Kasih Sudah Menjadi<br>Agen Kebaikan & Taat Aturan!</h1>
                     <p>Mari terus amalkan norma dan aturan di mana pun berada demi mewujudkan lingkungan yang aman, nyaman, dan damai bersama.</p>
-                    <button class="btn-finish">SELESAI</button>
+                    <p class="finish-note" id="finish-note" aria-live="polite"></p>
+                    <button class="btn-finish" id="btn-finish" onclick="finishLesson()">SELESAI</button>
                 </div>
             </section>
 
-            <!-- Wellio icon (bottom right, wide screens only) -->
-            <img class="wellio-mark" src="assets/wellio-icon.png" alt="">
         </main>
 
         <!-- Presentation Footer Navigation Controls -->
